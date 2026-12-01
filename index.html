@@ -700,7 +700,7 @@ function applyView(){
 }
 function clampView(){
   var W=MAP.viewBox[2], H=MAP.viewBox[3];
-  mview.k=Math.max(1,Math.min(6,mview.k));
+  mview.k=Math.max(1,Math.min(8,mview.k));
   mview.x=Math.min(0,Math.max(W-W*mview.k,mview.x));
   mview.y=Math.min(0,Math.max(H-H*mview.k,mview.y));
   if(mview.k===1){ mview.x=0; mview.y=0; }
@@ -756,7 +756,7 @@ function renderPins(list){
           var av=0; c.moms.forEach(function(v){av+=v;}); av/=c.moms.length;
           col=av>0.05?'#f04452':av<-0.05?'#2f7cf6':'#8b95a1';
         }
-        var r=Math.min(10.5,4.2+Math.sqrt(c.n)*1.25)*u;
+        var r=Math.min(9.2,4.6+Math.sqrt(c.n)*1.05)*u;
         out.push('<g class="clu" data-cluster="'+x.toFixed(1)+','+y.toFixed(1)+'" transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+')'+scaleStr+'">'+
           '<circle class="hit" cx="0" cy="0" r="'+(r+2*u).toFixed(1) +'"></circle>'+
           '<circle cx="0" cy="0" r="'+r.toFixed(1)+'" fill="'+col+'" fill-opacity=".86" stroke="#fff" stroke-width="'+(1.6*u).toFixed(1)+'"></circle>'+
@@ -814,7 +814,7 @@ function setupMap(){
     var q=pt.matrixTransform(m.inverse()); return {x:q.x,y:q.y};
   }
   function zoomAt(factor,cx,cy){
-    var k0=mview.k, k1=Math.max(1,Math.min(6,k0*factor));
+    var k0=mview.k, k1=Math.max(1,Math.min(8,k0*factor));
     var f=k1/k0;
     mview.x=cx-(cx-mview.x)*f; mview.y=cy-(cy-mview.y)*f; mview.k=k1;
     clampView();
