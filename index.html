@@ -634,9 +634,9 @@ function cardHTML(c,s){
   var stale=s.volNow===0;
   var main, note;
   if(state.metric==='rate'){ main=(s.jeonseRate==null?'—':s.jeonseRate.toFixed(0)+'%'); note='전세가율'; }
-  else if(state.metric==='jeonse'){ main=fmtPrice(s.jeonseDep); note='전세 보증금 중위'; }
+  else if(state.metric==='jeonse'){ main=fmtPrice(s.jeonseDep); note=(state.band==='all'?'전체 전세 중위':'전세 보증금 중위'); }
   else {
-    if(s.priceNow!=null){ main=fmtPrice(s.priceNow); note='매매 중위'; }
+    if(s.priceNow!=null){ main=fmtPrice(s.priceNow); note=(state.band==='all'?'전체 평형 중위':'매매 중위'); }
     else if(s.lastPrice!=null){ main=fmtPrice(s.lastPrice); note='마지막 거래 '+ymLabel(s.lastM); }
     else { main='—'; note='매매 거래 없음'; }
   }
@@ -1120,7 +1120,7 @@ function init(){
 function loadData(){
   var msg=$('#loadingMsg'), retry=$('#retryBtn');
   retry.style.display='none';
-  fetch('./data.json',{cache:'no-store'}).then(function(r){
+  fetch('./data.json',{cache:'no-cache'}).then(function(r){
     if(!r.ok) throw new Error('HTTP '+r.status);
     return r.json();
   }).then(function(d){
